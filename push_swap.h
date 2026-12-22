@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:20:29 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/22 22:10:58 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/22 22:26:45 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_stack
 	t_node			*bot;
 
 }					t_stack;
-
+/* linked list */
 t_node				*new_node(int data);
 void				stack_add_back(t_stack *stack, t_node *new);
 void				stack_add_front(t_stack *stack, t_node *new);
@@ -43,4 +43,8 @@ void				stack_clear(t_stack *stack);
 int					stack_size(t_stack *stack);
 t_node				*stack_last(t_stack *stack);
 void				stack_init(t_stack *stack);
+
+/* parsing tools*/
+long				ft_atoi(char *str);
+int					is_valid_number(char *str);
 #endif

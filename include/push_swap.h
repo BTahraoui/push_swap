@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:20:29 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/21 16:47:51 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:20:32 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,10 @@ typedef struct s_node
 
 typedef struct s_stack
 {
+	int				size;
 	t_node			*top;
 	t_node			*bot;
-	int				size;
+
 }					t_stack;
 
 /*  parsing */
@@ -46,5 +47,6 @@ t_node				*push_front(t_node *head, t_node *new);
 t_node				*get_last(t_node *head);
 t_node				*push_back(t_node *head, t_node *new);
 void				init_stack(t_stack *stack);
-
+long				ft_atoi(const char *str);
+int					number_validator(char *str);
 #endif

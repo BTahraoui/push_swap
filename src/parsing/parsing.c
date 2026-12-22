@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   number_validator.c                                 :+:      :+:    :+:   */
+/*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:19:27 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/21 16:33:10 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/22 13:21:14 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	is_digit(char c)
 	return (c >= '0' && c <= '9');
 }
 
-static int	number_validator(char *str)
+int	number_validator(char *str)
 {
 	size_t	i;
 
@@ -75,10 +75,10 @@ int	is_dup(const int *arr, int len)
 		while (j < len)
 		{
 			if (arr[i] == arr[j])
-				return (1);
+				return (0);
 			j++;
 		}
 		i++;
 	}
-	return (0);
+	return (1);
 }

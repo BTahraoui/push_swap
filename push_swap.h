@@ -1,0 +1,46 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/21 12:20:29 by batahrao          #+#    #+#             */
+/*   Updated: 2026/12/22 22:10:58 by batahrao         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+# define INVALID_NUMBER 2147483648L
+
+typedef struct s_node
+{
+	int				data;
+	int				index;
+	struct s_node	*prev;
+	struct s_node	*next;
+
+}					t_node;
+
+typedef struct s_stack
+{
+	int				size;
+	t_node			*top;
+	t_node			*bot;
+
+}					t_stack;
+
+t_node				*new_node(int data);
+void				stack_add_back(t_stack *stack, t_node *new);
+void				stack_add_front(t_stack *stack, t_node *new);
+void				stack_clear(t_stack *stack);
+int					stack_size(t_stack *stack);
+t_node				*stack_last(t_stack *stack);
+void				stack_init(t_stack *stack);
+#endif

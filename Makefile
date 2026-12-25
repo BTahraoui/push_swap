@@ -6,7 +6,6 @@ CFLAGS = -Wall -Wextra -Werror -I.
 SRCS = ft_atoi.c \
 	ft_split.c \
 	has_duplicate.c \
-	parsing.c \
 	process_args.c \
 	process_number.c \
 	stack_add_back.c \

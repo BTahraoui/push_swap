@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:46:45 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/23 14:46:53 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:40:50 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	has_duplicate(t_stack *stack, int value)
 {
-	t_node *curr;
+	t_node	*curr;
 
 	if (!stack)
 		return (0);

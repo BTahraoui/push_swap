@@ -80,15 +80,3 @@ char	**ft_split(char const *s, char c)
 	fill_str(s, c, res, word_c);
 	return (res);
 }
-
-
-// int main()
-// {
-// 	const char *s = "hello x";
-// 	int x = word_len(s, ' ');
-// 	printf("%d", x);
-// 	char *p = copy_word(s, x);
-
-// 	printf("%s", p);
-// 	return (0);
-// }

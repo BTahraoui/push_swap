@@ -1,22 +1,31 @@
-NAME = push_swap
+NAME = push_swap.a
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -Iinclude
+CFLAGS = -Wall -Wextra -Werror -I.
 
-SRCS = main.c \
-	src/parsing/ft_split.c \
-	src/parsing/parsing.c \
-	src/stack/linked_utils.c \
-	src/utils/string_utils.c
+SRCS = ft_atoi.c \
+	ft_split.c \
+	has_duplicate.c \
+	parsing.c \
+	process_args.c \
+	process_number.c \
+	stack_add_back.c \
+	stack_addfront.c \
+	stack_clear.c \
+	stack_init.c \
+	stack_last.c \
+	stack_new.c \
+	stack_size.c \
+	tools.c
 
 OBJS = $(SRCS:%.c=obj/%.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+	ar rcs $(NAME) $(OBJS)
 
-obj/%.o: %.c include/push_swap.h
+obj/%.o: %.c push_swap.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 

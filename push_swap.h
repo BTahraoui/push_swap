@@ -52,7 +52,7 @@ int					is_valid_number(char *str);
 int					process_number(t_stack *stack, char *str);
 int					has_duplicate(t_stack *stack, int value);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
-static 				char	*empty_str(void);
+size_t				ft_strlen(const char *str);
 int					process_args(t_stack *stack, int argc, char **argv);
 char				**ft_split(char const *s, char c);
 #endif

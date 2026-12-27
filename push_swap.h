@@ -6,7 +6,7 @@
 /*   By: hlassiou <hlassiou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:15:58 by hlassiou          #+#    #+#             */
-/*   Updated: 2026/12/21 18:12:09 by hlassiou         ###   ########.fr       */
+/*   Updated: 2026/12/27 15:51:37 by hlassiou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,23 +48,22 @@ t_node                *push_back(t_node *head, t_node *new);
 void                init_stack(t_stack *stack);
 
 /* Swap operations */
-void    sa(t_stack **stack_a);
-void    sb(t_stack **stack_b);
-void    ss(t_stack **stack_a, t_stack **stack_b);
+void    sa(t_stack *stack_a);
+void    sb(t_stack *stack_b);
+void    ss(t_stack *stack_a, t_stack *stack_b);
 
 /* Push operations */
-void    pa(t_stack **stack_a, t_stack **stack_b);
-void    pb(t_stack **stack_a, t_stack **stack_b);
+void    pa(t_stack *stack_a, t_stack *stack_b);
+void    pb(t_stack *stack_a, t_stack *stack_b);
 
 /* Rotate operations */
-void    ra(t_stack **stack_a);
-void    rb(t_stack **stack_b);
-void    rr(t_stack **stack_a, t_stack **stack_b);
+void    ra(t_stack *stack_a);
+void    rb(t_stack *stack_b);
+void    rr(t_stack *stack_a, t_stack **stack_b);
 
 /* Reverse rotate operations */
-void    rra(t_stack **stack_a);
-void    rrb(t_stack **stack_b);
-void    rrr(t_stack **stack_a, t_stack **stack_b);
+void    rra(t_stack *stack_a);
+void    rrb(t_stack *stack_b);
+void    rrr(t_stack *stack_a, t_stack *stack_b);
 
 #endif
-

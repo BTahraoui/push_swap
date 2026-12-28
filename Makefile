@@ -15,17 +15,17 @@ SRCS = ft_atoi.c \
 	stack_last.c \
 	stack_new.c \
 	stack_size.c \
-	pa.c \
-	pb.c \
-	sa.c \
-	sb.c \
-	ss.c \
-	ra.c \
-	rb.c \
-	rr.c \
-	rra.c \
-	rrb.c \
-	rrr.c \
+	operations/pa.c \
+	operations/pb.c \
+	operations/sa.c \
+	operations/sb.c \
+	operations/ss.c \
+	operations/ra.c \
+	operations/rb.c \
+	operations/rr.c \
+	operations/rra.c \
+	operations/rrb.c \
+	operations/rrr.c \
 	tools.c
 
 OBJS = $(SRCS:%.c=obj/%.o)

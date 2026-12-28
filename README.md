@@ -1,15 +1,15 @@
 # push_swap
 
-This is a C project that parses integer input into a doubly linked stack. It is
-intended to become a program that sorts the input using push_swap operations.
+This is a C project that parses integer input into a doubly linked stack and
+provides the primitive push_swap operations.
 
 ## Current status
 
-The repository currently implements argument parsing, integer validation,
-duplicate detection, and basic stack helpers. Sorting and push_swap operations
-are not implemented yet. For valid input, the current program parses and frees
-the stack without printing anything. Invalid input prints `Error` to standard
-error and exits with a non-zero status.
+The repository implements argument parsing, integer validation, duplicate
+detection, basic stack helpers, and all primitive push_swap operations. The
+sorting algorithm and operation-sequence output are not implemented yet. The
+current executable is a parsing demo that prints the parse result, stack size,
+and stack values.
 
 ## Input
 

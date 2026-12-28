@@ -14,11 +14,20 @@
 
 void	sb(t_stack *stack_b)
 {
-	int	temp;
+	t_node	*first;
+	t_node	*second;
 
 	if (!stack_b || stack_b->size < 2)
 		return ;
-	temp = stack_b->top->data;
-	stack_b->top->data = stack_b->top->next->data;
-	stack_b->top->next->data = temp;
+	first = stack_b->top;
+	second = first->next;
+	first->next = second->next;
+	if (second->next)
+		second->next->prev = first;
+	else
+		stack_b->bot = first;
+	second->prev = NULL;
+	second->next = first;
+	first->prev = second;
+	stack_b->top = second;
 }

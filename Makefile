@@ -15,6 +15,9 @@ SRCS = ft_atoi.c \
 	stack_last.c \
 	stack_new.c \
 	stack_size.c \
+	sa.c \
+	sb.c \
+	ss.c \
 	tools.c
 
 OBJS = $(SRCS:%.c=obj/%.o)

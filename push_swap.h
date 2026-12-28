@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:20:29 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/28 14:28:03 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:09:18 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,20 @@ typedef struct s_stack
 
 }					t_stack;
 
+typedef enum e_strategy
+{
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+}					t_strategy;
+
+typedef struct s_conf
+{
+	t_strategy		strategy;
+	int				benchmark;
+}					t_conf;
+
 /* linked list */
 t_node				*new_node(int data);
 void				stack_add_back(t_stack *stack, t_node *new);
@@ -55,7 +69,8 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 size_t				ft_strlen(const char *str);
 int					process_args(t_stack *stack, int argc, char **argv);
 char				**ft_split(char const *s, char c);
-
+void				init_config(t_conf *config);
+int					parse_options(int argc, char **argv, t_conf *config);
 /* stack operations */
 void				sa(t_stack *stack_a);
 void				sb(t_stack *stack_b);

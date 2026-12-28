@@ -26,7 +26,8 @@ SRCS = ft_atoi.c \
 	operations/rra.c \
 	operations/rrb.c \
 	operations/rrr.c \
-	tools.c
+	tools.c\
+	init_config.c
 
 OBJS = $(SRCS:%.c=obj/%.o)
 

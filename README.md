@@ -25,23 +25,18 @@ Invalid values and duplicates are rejected.
 
 ## Build
 
-Build the static library:
+Build the executable:
 
 ```sh
 make
 ```
 
-This creates `push_swap.a`. Link it with `main.c` to create the executable:
-
-```sh
-cc main.c push_swap.a -o push_swap
-```
-
-Then run it with integer arguments as shown above.
+This creates `push_swap`, which can then be run with integer arguments as shown
+above.
 
 ## Make targets
 
-- `make` builds `push_swap.a`.
+- `make` builds `push_swap`.
 - `make clean` removes object files.
-- `make fclean` removes object files and the library.
+- `make fclean` removes object files and the executable.
 - `make re` performs a clean rebuild.

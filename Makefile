@@ -1,9 +1,10 @@
-NAME = push_swap.a
+NAME = push_swap
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I.
 
 SRCS = ft_atoi.c \
+	main.c \
 	ft_split.c \
 	has_duplicate.c \
 	process_args.c \
@@ -26,15 +27,17 @@ SRCS = ft_atoi.c \
 	operations/rra.c \
 	operations/rrb.c \
 	operations/rrr.c \
-	tools.c\
-	init_config.c
+	init_config.c\
+	parse_options.c \
+	helper_functions2.c\
+	helper_function1.c
 
 OBJS = $(SRCS:%.c=obj/%.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	ar rcs $(NAME) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 obj/%.o: %.c push_swap.h
 	@mkdir -p $(dir $@)

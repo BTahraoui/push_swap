@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:55:37 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/25 15:29:41 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:07:38 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,13 +76,13 @@ static int	process_single_arg(t_stack *stack, char *arg)
 	return (1);
 }
 // func	tion to process all the arguments passed to the program and add them to the stack
-int	process_args(t_stack *stack, int argc, char **argv)
+int	process_args(t_stack *stack, int argc, char **argv, int start)
 {
 	size_t	i;
 
 	if (argc == 1)
 		return (1);
-	i = 1;
+	i = (size_t)start;
 	while (i < (size_t)argc)
 	{
 		if (process_single_arg(stack, argv[i]) == 0)

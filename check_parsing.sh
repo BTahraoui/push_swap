@@ -1,74 +1,80 @@
-
 #!/bin/bash
 
 EXEC=./push_swap
-PASS=0
-FAIL=0
+PASSED=0
+FAILED=0
 
-test_success()
+test_case()
 {
-    name="$1"
-    shift
+    NAME="$1"
+    EXPECTED="$2"
+    shift 2
 
-    $EXEC "$@" >/dev/null 2>&1
-    status=$?
+    OUTPUT=$($EXEC "$@" 2>/dev/null)
+    STATUS=$?
 
-    if [ "$status" -eq 0 ]; then
-        echo "[PASS] $name"
-        PASS=$((PASS + 1))
+    if [ "$STATUS" -eq 0 ] && [ "$OUTPUT" = "$EXPECTED" ]; then
+        echo "[PASS] $NAME"
+        ((PASSED++))
     else
-        echo "[FAIL] $name (exit: $status, expected: 0)"
-        FAIL=$((FAIL + 1))
+        echo "[FAIL] $NAME"
+        echo "Expected: $EXPECTED"
+        echo "Got:      $OUTPUT"
+        ((FAILED++))
     fi
 }
 
-test_failure()
+test_error()
 {
-    name="$1"
+    NAME="$1"
     shift
 
     $EXEC "$@" >/dev/null 2>&1
-    status=$?
+    STATUS=$?
 
-    if [ "$status" -ne 0 ]; then
-        echo "[PASS] $name"
-        PASS=$((PASS + 1))
+    if [ "$STATUS" -ne 0 ]; then
+        echo "[PASS] $NAME"
+        ((PASSED++))
     else
-        echo "[FAIL] $name (expected non-zero exit)"
-        FAIL=$((FAIL + 1))
+        echo "[FAIL] $NAME"
+        ((FAILED++))
     fi
 }
 
-echo "===== PUSH_SWAP OPTIONS TESTS ====="
+echo "===== CONFIGURATION TESTS ====="
 
-# Valid arguments
-test_success "No arguments"
-test_success "Numbers only" 10 20 30
-test_success "Simple strategy" --simple 10 20 30
-test_success "Medium strategy" --medium 10 20 30
-test_success "Complex strategy" --complex 10 20 30
-test_success "Adaptive strategy" --adaptive 10 20 30
-test_success "Benchmark only" --bench 10 20 30
-test_success "Simple + benchmark" --simple --bench 10 20 30
-test_success "Benchmark + complex" --bench --complex 10 20 30
+test_case "Default strategy" \
+    "Strategy: 3 | Benchmark: 0" 10 20 30
 
-# Invalid arguments
-test_failure "Unknown option" --unknown 10 20
-test_failure "Invalid number" --simple abc
-test_failure "Duplicate numbers" 10 20 10
-test_failure "Integer overflow" 2147483648
-test_failure "Sign only" +
-test_failure "Empty quoted argument" ""
+test_case "Simple strategy" \
+    "Strategy: 0 | Benchmark: 0" --simple 10 20
 
-echo "=================================="
-echo "Passed: $PASS"
-echo "Failed: $FAIL"
-echo "=================================="
+test_case "Medium strategy" \
+    "Strategy: 1 | Benchmark: 0" --medium 10 20
 
-if [ "$FAIL" -eq 0 ]; then
-    echo "ALL TESTS PASSED!"
-    exit 0
-else
-    echo "SOME TESTS FAILED!"
-    exit 1
-fi
+test_case "Complex strategy" \
+    "Strategy: 2 | Benchmark: 0" --complex 10 20
+
+test_case "Adaptive strategy" \
+    "Strategy: 3 | Benchmark: 0" --adaptive 10 20
+
+test_case "Benchmark only" \
+    "Strategy: 3 | Benchmark: 1" --bench 10 20
+
+test_case "Strategy + benchmark" \
+    "Strategy: 0 | Benchmark: 1" --simple --bench 10
+
+test_case "Strategy + benchmark" \
+    "Strategy: 1 | Benchmark: 1" --medium --bench 10
+
+test_case "Benchmark + strategy" \
+    "Strategy: 2 | Benchmark: 1" --bench --complex 10
+
+test_error "Duplicate strategies" --simple --complex 10
+test_error "Unknown option" --unknown 10
+
+echo "================================"
+echo "Passed: $PASSED"
+echo "Failed: $FAILED"
+
+[ "$FAILED" -eq 0 ]

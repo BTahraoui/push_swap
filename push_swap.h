@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:20:29 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/30 10:46:28 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/30 11:01:31 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,10 @@ typedef struct s_stack
 
 typedef enum e_strategy
 {
-	SIMPLE,
-	MEDIUM,
-	COMPLEX,
-	ADAPTIVE
+	SIMPLE, //0
+	MEDIUM, //1
+	COMPLEX, //2
+	ADAPTIVE //3
 }					t_strategy;
 
 typedef struct s_conf

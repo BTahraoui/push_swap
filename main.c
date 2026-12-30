@@ -6,12 +6,11 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 10:51:46 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/30 10:52:00 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/30 11:07:31 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 static void	stack_cleanup(t_stack *stack1, t_stack *stack2)
 {

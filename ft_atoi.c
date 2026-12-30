@@ -6,12 +6,12 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:44 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/22 22:24:33 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/30 10:48:04 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+// Converts a string to a long integer, handling optional sign and overflow.
 long	ft_atoi(char *str)
 {
 	int		i;

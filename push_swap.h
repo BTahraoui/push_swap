@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 12:20:29 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/29 11:07:58 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/30 10:46:28 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,10 +66,12 @@ int					process_number(t_stack *stack, char *str);
 int					has_duplicate(t_stack *stack, int value);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 size_t				ft_strlen(const char *str);
-int					process_args(t_stack *stack, int argc, char **argv, int start);
+int					process_args(t_stack *stack, int argc, char **argv,
+						int start);
 char				**ft_split(char const *s, char c);
 void				init_config(t_conf *config);
-int					parse_options(int argc, char **argv, t_conf *config, int *start);
+int					parse_options(int argc, char **argv, t_conf *config,
+						int *start);
 int					ft_strcmp(const char *s1, const char *s2);
 /* stack operations */
 void				sa(t_stack *stack_a);

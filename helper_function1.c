@@ -6,7 +6,7 @@
 /*   By: batahrao <batahrao@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:10:05 by batahrao          #+#    #+#             */
-/*   Updated: 2026/12/29 11:10:57 by batahrao         ###   ########.fr       */
+/*   Updated: 2026/12/30 10:49:58 by batahrao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static int	is_valid(int c)
 {
 	return (c >= '0' && c <= '9');
 }
+
 int	is_valid_number(char *str)
 {
 	size_t	i;

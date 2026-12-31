@@ -6,7 +6,7 @@
 /*   By: hlassiou <hlassiou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:15:58 by hlassiou          #+#    #+#             */
-/*   Updated: 2026/12/27 15:51:37 by hlassiou         ###   ########.fr       */
+/*   Updated: 2026/12/30 16:20:14 by hlassiou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,35 +35,43 @@ typedef struct s_stack
     int                size;
 }                    t_stack;
 
-/*  parsing */
-char                *ft_substr(char const *s, unsigned int start, size_t len);
-char                **ft_split(char const *s, char c);
-int                    is_dup(const int *arr, int len);
-size_t                ft_strlen(const char *s);
-size_t                count_words(const char *str, char sep);
-t_node                *new_node(int data);
-t_node                *push_front(t_node *head, t_node *new);
-t_node                *get_last(t_node *head);
-t_node                *push_back(t_node *head, t_node *new);
-void                init_stack(t_stack *stack);
+typedef struct s_data
+{
+	t_node	*a;
+	t_node	*b;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+	double	disorder;
+}	t_data;
+
+void    medium(t_stack *stack_a);
 
 /* Swap operations */
-void    sa(t_stack *stack_a);
-void    sb(t_stack *stack_b);
-void    ss(t_stack *stack_a, t_stack *stack_b);
+void    sa(t_stack *stack_a, t_data *data);
+void    sb(t_stack *stack_b, t_data *data);
+void    ss(t_stack *stack_a, t_stack *stack_b, t_data *data);
 
 /* Push operations */
-void    pa(t_stack *stack_a, t_stack *stack_b);
-void    pb(t_stack *stack_a, t_stack *stack_b);
+void    pa(t_stack *stack_a, t_stack *stack_b, t_data *data);
+void    pb(t_stack *stack_a, t_stack *stack_b, t_data *data);
 
 /* Rotate operations */
-void    ra(t_stack *stack_a);
-void    rb(t_stack *stack_b);
-void    rr(t_stack *stack_a, t_stack **stack_b);
+void    ra(t_stack *stack_a, t_data *data);
+void    rb(t_stack *stack_b, t_data *data);
+void    rr(t_stack *stack_a, t_stack *stack_b, t_data *data);
 
 /* Reverse rotate operations */
-void    rra(t_stack *stack_a);
-void    rrb(t_stack *stack_b);
-void    rrr(t_stack *stack_a, t_stack *stack_b);
+void    rra(t_stack *stack_a, t_data *data);
+void    rrb(t_stack *stack_b, t_data *data);
+void    rrr(t_stack *stack_a, t_stack *stack_b, t_data *data);
 
 #endif

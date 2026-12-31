@@ -1,19 +1,33 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ss.c                                               :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hlassiou <hlassiou@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/24 12:14:02 by hlassiou          #+#    #+#             */
-/*   Updated: 2026/12/25 11:54:02 by hlassiou         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-void    ss(t_stack **stack_a, t_stack **stack_b)
+static void swap_top(t_stack *stack)
 {
-    sa(stack_a);
-    sb(stack_b);
+	t_node	*first;
+	t_node	*second;
+
+	if (!stack || stack->size < 2)
+		return ;
+	first = stack->top;
+	second = first->next;
+	first->next = second->next;
+	if (second->next)
+		second->next->prev = first;
+	else
+		stack->bot = first;
+	second->prev = NULL;
+	second->next = first;
+	first->prev = second;
+	stack->top = second;
+}
+
+void ss(t_stack *stack_a, t_stack *stack_b, t_data *data)
+{
+	if ((!stack_a || stack_a->size < 2)
+		&& (!stack_b || stack_b->size < 2))
+		return ;
+	swap_top(stack_a);
+	swap_top(stack_b);
+	if (data)
+		data->ss++;
+	write(1, "ss\n", 3);
 }

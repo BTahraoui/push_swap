@@ -1,19 +1,28 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   rr.c                                               :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hlassiou <hlassiou@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 15:36:24 by hlassiou          #+#    #+#             */
-/*   Updated: 2026/12/27 15:37:05 by hlassiou         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
 
-void    rr(t_stack *stack_a, t_stack **stack_b)
+static void rotate_up(t_stack *stack)
 {
-    ra(stack_a);
-    rb(stack_b);
+	t_node	*tmp;
+
+	if (!stack || stack->size < 2)
+		return ;
+	tmp = stack->top;
+	stack->top = tmp->next;
+	stack->top->prev = NULL;
+	tmp->prev = stack->bot;
+	stack->bot->next = tmp;
+	stack->bot = tmp;
+	tmp->next = NULL;
+}
+
+void rr(t_stack *stack_a, t_stack *stack_b, t_data *data)
+{
+	if ((!stack_a || stack_a->size < 2)
+		&& (!stack_b || stack_b->size < 2))
+		return ;
+	rotate_up(stack_a);
+	rotate_up(stack_b);
+	if (data)
+		data->rr++;
+	write(1, "rr\n", 3);
 }

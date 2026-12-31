@@ -6,17 +6,20 @@
 /*   By: hlassiou <hlassiou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 11:58:07 by hlassiou          #+#    #+#             */
-/*   Updated: 2026/12/24 12:12:04 by hlassiou         ###   ########.fr       */
+/*   Updated: 2026/12/28 11:34:52 by hlassiou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void sb(t_stack *stack_b)
+void sb(t_stack *stack_b, t_data *data)
 {
     t_node *first;
     t_node *second;
     
+    if (!stack_b || stack_b->size < 2 || !stack_b->top
+        || !stack_b->top->next)
+        return ;
     first = stack_b->top;
     second = stack_b->top->next;
     
@@ -31,4 +34,7 @@ void sb(t_stack *stack_b)
     second->prev = NULL;
     second->next = first;
     stack_b->top = second;
+    if (data)
+        data->sb++;
+    write(1, "sb\n", 3);
 }
